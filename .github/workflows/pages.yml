@@ -26,12 +26,14 @@ jobs:
         run: unzip -q techappointmentguide.zip -d pkg
       - name: Install dependencies
         run: pip install zipcodes pillow
-      - name: Apply site customizations (contact page)
+      - name: Apply site customizations (header, homepage search, contact page)
         run: python patches/patch_site.py prebuild pkg/techappointmentguide/_generator
       - name: Build site
         run: python pkg/techappointmentguide/_generator/build.py --out _site --base-url https://geekappointmentguide.github.io --repo https://github.com/geekappointmentguide/geekappointmentguide.github.io
       - name: Keep only approved external links
         run: python patches/patch_site.py postbuild _site
+      - name: Add help assistant
+        run: python patches/chatbot.py _site
       - name: Validate links and metadata
         run: python pkg/techappointmentguide/_generator/validate.py _site
       - name: Add search engine verification files
