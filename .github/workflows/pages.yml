@@ -30,6 +30,8 @@ jobs:
         run: python pkg/techappointmentguide/_generator/build.py --out _site --base-url https://geekappointmentguide.github.io --repo https://github.com/geekappointmentguide/geekappointmentguide.github.io
       - name: Validate links and metadata
         run: python pkg/techappointmentguide/_generator/validate.py _site
+      - name: Add search engine verification files
+        run: cp verify/* _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
